@@ -78,7 +78,7 @@ class _ChatViewState extends State<_ChatView> {
         child: Column(
           children: [
             Expanded(
-                child: ListView.builder(
+                child: mensajes.isEmpty ?  const Center(child: Text('No hay mensajes'),) : ListView.builder(
                     itemCount: mensajes.length,
                     itemBuilder: (context, index) {
                       return BurbujaMensaje(mensaje: mensajes[index], estilo: const TextStyle(fontSize: 12, fontFamily: 'RobotoSlab', fontWeight: FontWeight(20)),
@@ -91,7 +91,7 @@ class _ChatViewState extends State<_ChatView> {
                       );
                     })),
 
-            /// Caja de texto de mensajes
+            // Caja de texto de mensajes
             TextFormField(
               onTapOutside: (event) {
                 focusNode.unfocus();
